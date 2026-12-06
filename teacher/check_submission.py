@@ -41,9 +41,10 @@ def evidence_reader(source):
 
     def read(name):
         with ZipFile(io.BytesIO(container_bytes)) as archive:
-            suffix = ("ai-backdoor", "evidence", name)
+            relative = ("ai-backdoor", "evidence", name)
+            paths = {relative, ("home", "analyst", *relative)}
             matches = [entry for entry in archive.infolist()
-                       if tuple(entry.filename.split("/")[-3:]) == suffix]
+                       if tuple(entry.filename.removeprefix("./").split("/")) in paths]
             if len(matches) != 1:
                 raise ValueError(f"Thiếu hoặc trùng tệp {name}")
             with archive.open(matches[0]) as stream:
