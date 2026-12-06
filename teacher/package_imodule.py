@@ -4,12 +4,14 @@ import argparse
 import io
 import re
 import tarfile
+from datetime import datetime, timezone
 from pathlib import Path, PurePosixPath
 from zipfile import ZipFile
 
 from package_student import LAB, ROOT
 
 HOST_DIRECTORIES = {"config", "docs", "instr_config"}
+ARCHIVE_MTIME = int(datetime(2025, 1, 1, tzinfo=timezone.utc).timestamp())
 
 
 def main():
@@ -38,6 +40,7 @@ def main():
         for name, data in sorted(files.items()):
             member = tarfile.TarInfo(name)
             member.size = len(data)
+            member.mtime = ARCHIVE_MTIME
             archive.addfile(member, io.BytesIO(data))
     print(args.out)
 

@@ -60,6 +60,8 @@ python teacher/check_submission.py /path/to/submission.lab
 
 Công cụ cũng nhận trực tiếp thư mục `evidence/` và cho tối đa 62 điểm. Với minh chứng từ web dùng chung của lớp, thêm `--student-id B23DCCN001 --auth-file private/auth.json` để xác minh HMAC bằng khóa của lớp. Dùng [rubric dành cho giảng viên](teacher/RUBRIC.md) để chấm 38 điểm còn lại.
 
+Nếu wrapper `stoplab` báo `stop.py: command not found`, chạy `/opt/labtainer/venv/bin/python bin/stop.py ai-backdoor-01` từ `$LABTAINER_DIR/scripts/labtainer-student` trên host.
+
 ## 4. Dựng lại fixture và gói phát hành
 
 Hai file ONNX và vocabulary đã có trong gói. Khi cần dựng lại, kích hoạt venv ở trên rồi chạy:
@@ -82,5 +84,15 @@ python teacher/package_imodule.py dangkiem --out imodule.tar
 ```
 
 Cập nhật `imodule.tar` cùng gói ZIP trên repo sinh viên. Thử cài từ URL công khai trên một VM Labtainers sạch trước khi phát bản cập nhật.
+
+IModule cần Internet để cài cấu hình và kéo các image công khai. Gói ZIP có Dockerfile và mã nguồn dành cho sinh viên. Phòng máy ngoại tuyến cần được nạp sẵn cả image và cấu hình.
+
+Để kiểm thử hồi quy bộ chấm và việc thu bài trên Linux, chạy bằng môi trường Python có các phụ thuộc của Labtainers:
+
+```bash
+python teacher/test_release.py --upstream "$LABTAINER_DIR" --imodule imodule.tar
+```
+
+Bộ kiểm thử kiểm tra thời gian trong tar, chấm đủ sáu mục qua Grader chính thức, đối chiếu ca thiếu minh chứng và gọi GatherZips để tạo `.lab` kèm `docs.zip`.
 
 Tham khảo [Labtainers Lab Designer User Guide](https://nps.edu/documents/107523844/117289221/labdesigner.pdf) và [mã nguồn Labtainers của NPS](https://github.com/mfthomps/Labtainers).

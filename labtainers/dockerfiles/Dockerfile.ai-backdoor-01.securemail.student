@@ -26,4 +26,5 @@ RUN deluser --remove-home ubuntu \
 
 ADD --chown=$user_name:$user_name $labdir/$lab.tar.gz /home/$user_name
 ENV HOME=/home/$user_name
+USER root
 CMD ["/bin/bash", "-c", "exec /sbin/init --log-target=journal 3>&1"]

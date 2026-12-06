@@ -95,3 +95,10 @@ So sánh hai tệp `staging-before.json` và `staging-after.json`. Ghi SHA-256 c
 Trong `evidence/report.md`, ghi mã sinh viên và trình bày các kết luận theo bốn nhiệm vụ. Kiểm tra thư mục `evidence/` có báo cáo, `integrity.sha256`, `analysis.csv`, `probe.log`, `web-proof.json`, `graph.txt` và hai tệp JSON của staging.
 
 Từ terminal **host Labtainers**, chạy `checkwork` để xem các kiểm tra hiện diện minh chứng. Sau đó chạy `stoplab` để tạo tệp `.lab` theo đường dẫn lệnh in ra. Nếu lớp yêu cầu nộp bài, gửi tệp đó theo hướng dẫn. Mã HMAC cục bộ là minh chứng thực hành trong lab của bạn.
+
+Nếu wrapper `stoplab` báo `stop.py: command not found`, chạy trực tiếp trên host:
+
+```bash
+cd "$LABTAINER_DIR/scripts/labtainer-student"
+/opt/labtainer/venv/bin/python bin/stop.py ai-backdoor-01
+```
